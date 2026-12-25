@@ -1,0 +1,14 @@
+partdown 3
+part "Inner lid" {
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  // Keeps fingers and drips off the electronics while the pack is out
+  sketch plan on xy(21.6 mm) { outline = rect(98.4 mm, 32.4 mm, center: [3.9 mm, 56.7 mm], corner: 2.6 mm) }
+  plate = extrude(plan, 2 mm)
+  soft = chamfer(edges(plate.top, plate.sides), 0.6 mm)
+  screws = hole(plate.top, at: [[-42.4 mm, 44.4 mm], [50.2 mm, 44.4 mm], [-42.4 mm, 70 mm], [50.2 mm, 70 mm]], d: 2.8 mm, countersink_d: 5 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 57 mm])
+}

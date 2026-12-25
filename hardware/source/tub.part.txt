@@ -1,0 +1,140 @@
+partdown 3
+part "Tub" {
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "ASA"
+
+  // rough: contact sizes come from a seller's page. Measure yours and set them here; the pack's cover follows.
+  param contact_l = 15.4 mm in 6..22 mm "Contact block length"
+  param contact_w = 4.6 mm in 3..8 mm "Contact block width"
+  // rough: usual size of a small VL53L1X board, from a seller's page. Measure yours.
+  param board_l = 25 mm in 15..30 mm "Distance sensor board length"
+  param tilt_d = 5.6 mm in 4..7 mm "Hole for the tilt switch"
+  param height = 25 mm in 25..32 mm "Height"
+  let wall = 2.4 mm
+  let floor_t = 2 mm
+  // Where the distance sensor looks down
+  let eye = [0, 57 mm]
+
+  // Its floor faces the waste, so it is plain: no slots, no screws, one window.
+  sketch plan on xy { outline = rect(103.8 mm, 82 mm, center: [3.9 mm, 36.6 mm], corner: 6 mm) }
+  body = extrude(plan, height)
+  foot_edge = chamfer(edges(body.bottom, body.sides), 1.2 mm)
+
+  // Bay for the battery pack, the same as in the shared indoor case
+  sketch pack_plan on xy(height) { bay = rect(78.8 mm, 39.2 mm, center: [0, 19.6 mm], corner: 3 mm) }
+  pack_bay = cut(pack_plan, depth: height - floor_t)
+  // Bay for the electronics
+  sketch room_plan on xy(height) { bay = rect(99 mm, 32 mm, center: [3.9 mm, 57.2 mm], corner: 3 mm) }
+  electronics_bay = cut(room_plan, depth: height - floor_t)
+  // Room behind the hinge end, so that the pack can tip up
+  sketch tip_room_plan on xy(height) { room = rect(9 mm, 39.2 mm, center: [-41.1 mm, 19.6 mm]) }
+  tip_room = cut(tip_room_plan, depth: height - 14.1 mm)
+  // Room for a fingertip at the pack's button
+  sketch finger_plan on xy(height) { room = rect(12 mm, 39.2 mm, center: [47.4 mm, 19.6 mm], corner: 2 mm) }
+  finger_room = cut(finger_plan, depth: height - floor_t)
+
+  // Two slots that the pack's tabs go into, and a bevel that lets it tip
+  sketch slots_plan on yz(-39 mm) {
+    a = rect(9 mm, 3.2 mm, center: [10 mm, 10.4 mm])
+    b = rect(9 mm, 3.2 mm, center: [29 mm, 10.4 mm])
+  }
+  hinge_slots = cut(slots_plan, depth: 5 mm)
+  sketch bevel_plan on xz { bevel = polygon([[-39 mm, 12.6 mm], [-39.4 mm, 12.6 mm], [-40.9 mm, 14.3 mm], [-39 mm, 14.3 mm]]) }
+  tip_bevel = cut(bevel_plan, depth: 39.2 mm)
+  // Notch for the finger, and a slot that the pack's catch clicks into
+  sketch latch_plan on yz(42 mm) {
+    thumb = rect(16 mm, 20 mm, center: [15.5 mm, 26 mm])
+    catch = rect(13.5 mm, 3.8 mm, center: [15 mm, 10.9 mm], corner: 1.2 mm)
+  }
+  latch_openings = cut(latch_plan, depth: 3 mm)
+  sketch lead_in_plan on xz(-7.5 mm) { bevel = polygon([[39 mm, 14.8 mm], [39.4 mm, 14.8 mm], [40.7 mm, 16.1 mm], [39 mm, 16.1 mm]]) }
+  lead_in = cut(lead_in_plan, depth: 16 mm)
+
+  // Bars that carry the pack and stiffen the floor
+  sketch bars_plan on pack_bay.floor {
+    bars = repeat(rect(4 mm, 39.6 mm), at: row(from: [-14 mm, 19.6 mm], to: [31 mm, 19.6 mm], count: 6))
+  }
+  bars = extrude(bars_plan, 6 mm)
+  // Thicker wall beside the finger notch
+  // why: a simulated slam started to split the thin wall at the catch's slot
+  sketch cheeks_plan on finger_room.floor {
+    a = rect(4 mm, 7.6 mm, center: [43.2 mm, 3.6 mm])
+    b = rect(4 mm, 15.8 mm, center: [43.2 mm, 31.5 mm])
+  }
+  cheeks = extrude(cheeks_plan, 20 mm)
+  // why: stiffens the wall below the catch's slot, where a simulated slam tore the slot's corner
+  sketch sill_plan on finger_room.floor { sill = rect(4 mm, 17 mm, center: [43.2 mm, 15.5 mm]) }
+  sill = extrude(sill_plan, 6.6 mm)
+  // Tower that the spring half of the contacts is glued into, with a way out for its wires
+  sketch tower_plan on pack_bay.floor { block = rect(contact_l + 4 mm, contact_w + 4 mm, center: [-28 mm, 16 mm]) }
+  tower = extrude(tower_plan, 5.6 mm)
+  sketch socket_plan on tower.top { hole = rect(contact_l, contact_w, center: [-28 mm, 16 mm]) }
+  socket = cut(socket_plan, depth: 5.6 mm)
+  sketch wire_plan on xz(-16 mm) { way = rect(5 mm, 3 mm, center: [-28 mm, 3.5 mm]) }
+  wire_way = cut(wire_plan, depth: 26 mm)
+
+  // Ledge for the inner lid along the dividing wall
+  sketch ledge_plan on xy(height) { ledge = rect(99 mm, 4.2 mm, center: [3.9 mm, 42.3 mm]) }
+  ledge = cut(ledge_plan, depth: height - 21.6 mm)
+  // Posts for the inner lid's screws
+  let posts = [[-42.4 mm, 44.4 mm], [50.2 mm, 44.4 mm], [-42.4 mm, 70 mm], [50.2 mm, 70 mm]]
+  sketch posts_plan on electronics_bay.floor { posts = repeat(rect(6.6 mm, 6.6 mm), at: posts) }
+  lid_posts = extrude(posts_plan, 19.6 mm)
+  lid_pilots = hole(lid_posts.top, at: posts, d: 2.1 mm, depth: 9 mm)
+
+  // The distance sensor's board lies face down on two pads, over an opening
+  sketch pads_plan on electronics_bay.floor {
+    pads = repeat(rect(3 mm, 11 mm), at: [[board_l / -2 + 0.5 mm, 57 mm], [board_l / 2 - 0.5 mm, 57 mm]])
+  }
+  pads = extrude(pads_plan, 1 mm)
+  sketch stops_plan on electronics_bay.floor {
+    stops = repeat(rect(1.6 mm, 11 mm), at: [[board_l / -2 - 1.1 mm, 57 mm], [board_l / 2 + 1.1 mm, 57 mm]])
+  }
+  stops = extrude(stops_plan, 4 mm)
+  sketch eye_plan on body.bottom { opening = rect(board_l - 4 mm, 8.6 mm, center: [0, -57 mm]) }
+  eye_opening = cut(eye_plan, depth: 4 mm)
+  // Seat for the clear window, level with the floor so that it wipes clean
+  sketch window_plan on body.bottom { seat = rect(28.4 mm, 14.4 mm, center: [0, -57 mm], corner: 2 mm) }
+  window_seat = cut(window_plan, depth: 1.2 mm)
+
+  // Socket that holds the tilt switch upright, with a slit for its two legs
+  sketch tilt_plan on electronics_bay.floor { block = rect(10 mm, 10 mm, center: [-29 mm, 57 mm], corner: 1 mm) }
+  tilt_block = extrude(tilt_plan, 13 mm)
+  sketch tilt_hole_plan on tilt_block.top { hole = circle(d: tilt_d, center: [-29 mm, 57 mm]) }
+  tilt_hole = cut(tilt_hole_plan, depth: 8 mm)
+  sketch slit_plan on tilt_block.top { slit = rect(8 mm, 3.4 mm, center: [-25 mm, 57 mm]) }
+  slit = cut(slit_plan, depth: 13 mm)
+
+  // Four shoulders that hang in the mount's hooks. The slope prints without supports,
+  // and its steeper foot leads the load into the wall below the hooks' tips.
+  sketch shoulder_plan on yz(-42 mm) {
+    near = polygon([[-1.6 mm, height], [-6.9 mm, height], [-8.4 mm, height - 1.5 mm], [-8.4 mm, height - 3 mm], [-5.4 mm, height - 6 mm], [-4.4 mm, height - 9 mm], [-1.6 mm, height - 9 mm]])
+    far = polygon([[74.8 mm, height], [80.1 mm, height], [81.6 mm, height - 1.5 mm], [81.6 mm, height - 3 mm], [78.6 mm, height - 6 mm], [77.6 mm, height - 9 mm], [74.8 mm, height - 9 mm]])
+  }
+  shoulders = extrude(shoulder_plan, 19 mm)
+  more_shoulders = repeat(shoulders, count: 2, by: [74 mm, 0, 0])
+  // why: a sharp corner here was where a simulated slam broke the tub first
+  shoulder_ends = fillet(edges(shoulders + more_shoulders, body.sides, vertical), 2.5 mm)
+
+  // Lug that the mount's catch clicks behind
+  // Its face leans by 10 degrees, so that a pull draws the catch in
+  sketch lug_plan on xy(height) { lug = polygon([[7 mm, -1.6 mm], [7 mm, -8.4 mm], [12 mm, -8.4 mm], [11.1 mm, -1.6 mm]]) }
+  lug = extrude(lug_plan, 7 mm, down: true)
+  lug_slope = chamfer(edges(lug.front, lug.end), 3.9 mm)
+
+  // Eye for the safety cord
+  sketch ear_plan on xz(-31.6 mm) { ear = polygon([[54.8 mm, 19 mm], [63 mm, 19 mm], [63 mm, 16.4 mm], [55.6 mm, 9 mm], [54.8 mm, 9 mm]]) }
+  ear = extrude(ear_plan, 10 mm, down: true)
+  ear_hole = hole(ear.top.near([60 mm, 36.6 mm, 19 mm]), at: [59.4 mm, 36.6 mm], d: 3.4 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame sensor_seat = place(origin: [0, 57 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame window_at = place(origin: [0, 57 mm, 0.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tilt_at = place(origin: [-29 mm, 57 mm, 7.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame rail = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame hinge = place(origin: [-39 mm, 0, 8 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame radio_seat = place(origin: [30 mm, 57 mm, 2.2 mm], z: [0, 0, 1])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

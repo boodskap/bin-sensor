@@ -1,0 +1,27 @@
+partdown 3
+assembly "Bin level sensor" {
+  use mount = part("mount.part")
+  use tub = part("tub.part")
+  use lid = part("lid.part")
+  use pack = part("pack.part")
+  use cover = part("cover.part")
+  use cell = part("cell.part")
+  use charger = part("charger.part")
+  use radio = part("radio.part")
+  use sensor = part("sensor.part")
+  use window = part("window.part")
+  use tilt = part("tilt.part")
+  param tip = 0 deg in 0..22 deg "Tip the pack out, once the tub is off"
+  joint mount_at = fixed(world, mount.home, same_way: true)
+  joint slide = prismatic(mount.rail, tub.rail, same_way: true, limit: 0..20 mm, at: 0 mm)
+  joint lid_on = fixed(tub.home, lid.home, same_way: true)
+  // The pack tips about its lower edge at the hinge end
+  joint pack_in = revolute(tub.hinge, pack.hinge_y, same_way: true, limit: -22..0 deg, at: 0 deg - tip)
+  joint cover_on = fixed(pack.home, cover.home, same_way: true)
+  joint radio_in = fixed(tub.radio_seat, radio.foot)
+  joint cell_in = fixed(pack.cell_seat, cell.foot)
+  joint charger_in = fixed(pack.board_seat, charger.foot)
+  joint sensor_in = fixed(tub.sensor_seat, sensor.foot, same_way: true)
+  joint window_in = fixed(tub.window_at, window.foot, same_way: true)
+  joint tilt_in = fixed(tub.tilt_at, tilt.foot, same_way: true)
+}

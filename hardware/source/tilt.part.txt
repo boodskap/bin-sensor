@@ -1,0 +1,10 @@
+partdown 3
+part "Tilt switch" {
+  bought
+  designation "SW-520D ball tilt switch"
+  mass 1 g
+  color "#c9a24a"
+  sketch plan on xy { outline = circle(d: 5.2 mm) }
+  can = extrude(plan, 11.5 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

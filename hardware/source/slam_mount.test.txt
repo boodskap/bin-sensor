@@ -1,0 +1,55 @@
+{
+ "title": "Slammed lid, hooks",
+ "format": "5.158",
+ "target": 3,
+ "body": "mount",
+ "inputs": [
+  "(tub.mass + lid.mass + pack.mass + cover.mass + cell.mass + charger.mass + radio.mass) * 120 * gravity"
+ ],
+ "partMaterial": "PETG",
+ "madeFor": {
+  "loads": "source=d65bosc2166136261;axis=z;parts=3iv3f,1,1 3x2p7,1,1 4w1e5,1,1 5zqtp,1,1 bpv4o,1,1 i603r,1,1 nk2mj,1,1 qzcps,1,0 rvjac,1,1 yud2a,1,0;3iv3f:contact=-48,66,-39,39 -25.2,92.8,0.4,38.8 11,31.4,11,11.2;3x2p7:contact=-48,66,-48,63 -25.2,92.8,-8.4,81.6 11,31.4,11,25;4w1e5:contact=-48,66,-45.3,53.1 -25.2,92.8,40.5,72.9 11,31.4,21.6,23.6;5zqtp:contact=-48,66,-31.6,-26.4 -25.2,92.8,54.4,59.6 11,31.4,11,18.7;bpv4o:contact=-48,66,-17.4,32.6 -25.2,92.8,2.6,36.6 11,31.4,11,20.2;i603r:contact=-48,66,19.5,40.5 -25.2,92.8,46,68 11,31.4,11,20;nk2mj:contact=-48,66,-41,41.2 -25.2,92.8,0.4,38.8 11,31.4,11,23.6;rvjac:contact=-48,66,-36.6,-19.4 -25.2,92.8,1.4,30.4 11,31.4,16,20.8;3x2p7:material=PETG;(tub.mass + lid.mass + pack.mass + cover.mass + cell.mass + charger.mass + radio.mass) * 120 * gravity @ tub.mass:g1:85.79681 lid.mass:g1:7.232433 pack.mass:g1:13.37732 cover.mass:g1:6.01383 cell.mass:g1:36 charger.mass:g1:3 radio.mass:g1:9 @ (((tub.mass+lid.mass+pack.mass+cover.mass+cell.mass+charger.mass+radio.mass)*120*9806.65)/1000000)=188.7824;3x2p7:layout=9990,0,7.5,36.6,12.5,114,118,20.4;4w1e5:layout=3190,0,3.9,56.7,22.6,114,118,20.4;nk2mj:layout=3160,0,0.1,19.6,16.6,114,118,20.4;3iv3f:layout=3000,0,0,19.6,9.6,114,118,20.4;bpv4o:layout=1700,0,7.6,19.6,15.2,114,118,20.4;rvjac:layout=499,0,-28,15.9,18.4,114,118,20.4;i603r:layout=462,0,30,57,11.1,114,118,20.4;making=iyvxux;weighed=1vpsmth,1pwshzv 1lmu3g2,1pwshzv 1gwllsq,jbqc2c 1g40wpr,1pwshzv xtx18p,qhhciq 1ay9t7n,qhhciq 1go8lje,qhhciq;#=2hp72v",
+  "touches": "0=0;1=0;2=1;2:3x2p7=1",
+  "strength": "formed=",
+  "answer": "source=d65bosc2166136261;axis=z;solid=575072195;strength=2984498820;up=[0,0,1];asked=1573346867;seconds=15"
+ },
+ "partBox": [
+  [-48,-25.2,11],
+  [66,92.8,31.4]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "temperature": "45 °C",
+ "clamps": [
+  {
+   "name": "Bolt heads",
+   "faces": [
+    "bolts flat [0,0,-1] from [-37.7,-18.3,17.2] to [-28.3,-8.9,17.2] 0t7z-lbb2-60-pb4w-4hzy-@3x0m",
+    "bolts flat [0,0,-1] from [-37.7,82.1,17.2] to [-28.3,91.5,17.2] 0t7z-bkrc-60-ig5n-u0kh-@frxw",
+    "bolts flat [0,0,-1] from [36.3,-18.3,17.2] to [45.7,-8.9,17.2] 0t7z-em1k-60-u0kh-ig5n-@j49b",
+    "bolts flat [0,0,-1] from [36.3,82.1,17.2] to [45.7,91.5,17.2] 0t7z-seke-60-4hzy-pb4w-@2vv9"
+   ]
+  },
+  {
+   "name": "Under the lid",
+   "faces": [
+    "plate flat [0,0,1] from [-48,-25.2,31.4] to [66,92.8,31.4] 0t7z-lpm3-93-@69vo"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "Unit",
+   "faces": [
+    "hooks flat [0,0.71,0.71] from [-42,-8.7,18.78] to [-24,-5.6,21.88] 0t7z-lpm3-141-@xeq1",
+    "more_hooks flat [0,0.71,0.71] from [32,-8.7,18.78] to [50,-5.6,21.88] 0t7z-lpm3-141-@j1bj",
+    "hooks flat [0,-0.71,0.71] from [-42,78.8,18.78] to [-24,81.9,21.88] 0t7z-lpm3-141-@ickg",
+    "more_hooks flat [0,-0.71,0.71] from [32,78.8,18.78] to [50,81.9,21.88] 0t7z-lpm3-141-@ingq"
+   ],
+   "force": [0,0,"-200 N"],
+   "supports": false
+  }
+ ]
+}

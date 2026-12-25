@@ -1,0 +1,258 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {
+  "mount": "teal",
+  "tub": "cream",
+  "lid": "white",
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "radio": "xiao_radio",
+  "charger": "pcb",
+  "sensor": "pcb",
+  "window": "#bfe3f2",
+  "tilt": "metal"
+ },
+ "cutaway": {
+  "cut": [
+   "mount",
+   "tub",
+   "lid",
+   "pack",
+   "cover",
+   "bin_lid",
+   "bin_left",
+   "bin_right"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": -13,
+   "remove": "-"
+  },
+  "view": [
+   -1,
+   -0.22,
+   0.12
+  ],
+  "scene": [
+   {
+    "name": "bin_lid",
+    "box": [
+     230,
+     196,
+     4
+    ],
+    "at": [
+     6,
+     36.6,
+     33.4
+    ],
+    "look": "#7fa08d"
+   },
+   {
+    "name": "bin_left",
+    "box": [
+     220,
+     3,
+     150
+    ],
+    "at": [
+     6,
+     -56,
+     -44
+    ],
+    "look": "#7fa08d"
+   },
+   {
+    "name": "bin_right",
+    "box": [
+     220,
+     3,
+     150
+    ],
+    "at": [
+     6,
+     129,
+     -44
+    ],
+    "look": "#7fa08d"
+   },
+   {
+    "name": "bin_back",
+    "box": [
+     3,
+     182,
+     150
+    ],
+    "at": [
+     116,
+     36.6,
+     -44
+    ],
+    "look": "#7fa08d"
+   },
+   {
+    "name": "beam",
+    "cylinder": [
+     1,
+     78
+    ],
+    "axis": "z",
+    "at": [
+     0,
+     57,
+     -39.5
+    ],
+    "look": "red"
+   },
+   {
+    "name": "waste_a",
+    "box": [
+     110,
+     74,
+     38
+    ],
+    "at": [
+     45,
+     55,
+     -98
+    ],
+    "look": "#c79a62"
+   },
+   {
+    "name": "waste_b",
+    "cylinder": [
+     25,
+     100
+    ],
+    "axis": "x",
+    "at": [
+     40,
+     -18,
+     -92
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "waste_c",
+    "cylinder": [
+     16,
+     110
+    ],
+    "axis": "x",
+    "at": [
+     45,
+     110,
+     -101
+    ],
+    "look": "#8fb4d8"
+   }
+  ],
+  "labels": {
+   "bin_lid": [
+    "Lid of the bin",
+    "the mount is bolted to it"
+   ],
+   "mount": [
+    "Lid mount",
+    "four hooks hold the tub"
+   ],
+   "tub": [
+    "Tub",
+    "closed on the waste side"
+   ],
+   "cell": [
+    "LiPo battery",
+    "shut in by the mount"
+   ],
+   "tilt": [
+    "Tilt switch",
+    "lid open or shut"
+   ],
+   "window": [
+    "Clear window",
+    "wipes clean"
+   ],
+   "sensor": [
+    "Distance sensor",
+    "looks down at the waste"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the level"
+   ],
+   "beam": [
+    "Invisible light",
+    "times the way to the waste"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   "mount",
+   [
+    "pack",
+    "lid"
+   ],
+   [
+    "cell",
+    "charger",
+    "radio"
+   ],
+   [
+    "cover",
+    "tilt"
+   ],
+   "sensor",
+   "tub",
+   "window"
+  ],
+  "labels": {
+   "mount": [
+    "Lid mount",
+    "printed, four M4 bolts"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed, snaps out"
+   ],
+   "lid": [
+    "Inner lid",
+    "printed"
+   ],
+   "cell": [
+    "LiPo cell",
+    "103450, 1800 mAh"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262 radio"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "tilt": [
+    "Tilt switch",
+    "SW-520D"
+   ],
+   "sensor": [
+    "Distance sensor",
+    "VL53L1X board"
+   ],
+   "tub": [
+    "Tub",
+    "printed"
+   ],
+   "window": [
+    "Clear window",
+    "acrylic, 28 × 14 × 1 mm"
+   ]
+  }
+ }
+}

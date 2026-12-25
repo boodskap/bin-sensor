@@ -1,0 +1,75 @@
+partdown 3
+part "Mount" {
+  use tub = part("tub.part")
+  material "PETG"
+  color "#4f8a96"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "ASA"
+
+  // why: a 2 mm foam seal pressed to 1.4 mm fills the gap between the tub's rim and the plate
+  param foam = 1.4 mm in 0.8..2 mm "Seal, pressed"
+  param plate_t = 5 mm in 4..6 mm "Plate thickness"
+  param arm_t = 4 mm in 3..5 mm "Spring arm thickness"
+  param play = 0.3 mm in 0.2..0.5 mm "Play in the hooks"
+  let rim = tub.height
+  let under = rim + foam
+  let top = under + plate_t
+  // Lower edge of the hooks
+  let low = rim - 9 mm
+  let lean = play * 1.4142
+
+  // The plate goes under the bin's lid
+  sketch plan on xy(under) { outline = rect(114 mm, 112.4 mm, center: [9 mm, 36.6 mm], corner: 6 mm) }
+  plate = extrude(plan, plate_t)
+
+  // Four hooks. Their slope is parallel to the tub's shoulders.
+  sketch hook_plan on yz(-42 mm) {
+    near = polygon([[-18.6 mm, under + 1 mm], [-18.6 mm, low], [-5.6 mm, low], [-5.6 mm, rim - 5.8 mm - lean], [-8.4 mm - play, rim - 3 mm + play - lean], [-8.4 mm - play, under + 1 mm]])
+    far = polygon([[91.8 mm, under + 1 mm], [91.8 mm, low], [78.8 mm, low], [78.8 mm, rim - 5.8 mm - lean], [81.6 mm + play, rim - 3 mm + play - lean], [81.6 mm + play, under + 1 mm]])
+  }
+  hooks = extrude(hook_plan, 18 mm)
+  more_hooks = repeat(hooks, count: 2, by: [74 mm, 0, 0])
+  // Ends of the first hooks: the tub slides up to them
+  sketch stop_plan on yz(-46.2 mm) {
+    near = rect(12 mm, under + 1 mm - low, center: [-12.6 mm, (under + 1 mm + low) / 2])
+    far = rect(12 mm, under + 1 mm - low, center: [85.8 mm, (under + 1 mm + low) / 2])
+  }
+  stops = extrude(stop_plan, 4.2 mm)
+  // why: the bolts go through the hooks and hold their printed layers together. With bolts in the
+  // plate's corners, a simulated slam pulled the hooks off.
+  bolts = hole(hooks.bottom, at: [[-33 mm, 13.6 mm], [41 mm, 13.6 mm], [-33 mm, -86.8 mm], [41 mm, -86.8 mm]], d: 4.5 mm, counterbore_d: 9.4 mm, counterbore_depth: 1.2 mm)
+
+  // Spring arm: it bends sideways, in the plate's own plane, so a slam does not open it
+  sketch window_plan on plate.top {
+    around = rect(48 mm, 8.6 mm, center: [2 mm, -10.3 mm])
+    way_out = rect(20 mm, 14 mm, center: [16 mm, -13 mm])
+    outline = around + way_out
+  }
+  arm_window = cut(window_plan)
+  sketch arm_plan on xy(under) {
+    arm = rect(43 mm, arm_t, center: [-1 mm, -10.4 mm])
+    tip = rect(9.6 mm, 13 mm, center: [17.4 mm, -16 mm])
+    root = polygon([[-24 mm, -14.6 mm], [-22 mm, -14.6 mm], [-19 mm, -12.4 mm], [-19 mm, -8.4 mm], [-22 mm, -6 mm], [-24 mm, -6 mm]])
+    outline = arm + tip + root
+  }
+  arm = extrude(arm_plan, plate_t)
+  // Its face leans back by 10 degrees, so that pulling on the tub draws it in
+  sketch catch_plan on xy(top) {
+    catch = polygon([[13.1 mm, -12.4 mm], [22.2 mm, -12.4 mm], [22.2 mm, -10.6 mm], [15.4 mm, -6.4 mm], [12.1 mm, -6.4 mm]])
+  }
+  catch = extrude(catch_plan, plate_t + foam + 2.6 mm, down: true)
+  // Slope that spreads the pull from the catch into the arm
+  sketch gusset_plan on xz(12.4 mm) { gusset = polygon([[4.6 mm, under + 1 mm], [4.6 mm, under], [12.6 mm, under - 4.6 mm], [14 mm, under - 4.6 mm], [14 mm, under + 1 mm]]) }
+  gusset = extrude(gusset_plan, 3.4 mm, down: true)
+  // Fin to hook a finger behind
+  sketch fin_plan on xy(top) { fin = rect(16 mm, 3.4 mm, center: [17.4 mm, -23.5 mm], corner: 1 mm) }
+  fin = extrude(fin_plan, top - 11 mm, down: true)
+
+  // Eye for the safety cord
+  cord_hole = hole(plate.bottom, at: [61 mm, -36.6 mm], d: 3.4 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // The tub slides along this
+  frame rail = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

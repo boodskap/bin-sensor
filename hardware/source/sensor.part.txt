@@ -1,0 +1,16 @@
+partdown 3
+part "Distance sensor" {
+  bought
+  designation "VL53L1X laser distance board, about 25 x 10.5 mm"
+  mass 2 g
+  color "#5b3f8c"
+  use tub = part("tub.part")
+  // rough: outline from a seller's page, chip size from memory of ST's datasheet, in the middle of the board
+  // Drawn face down, as it lies in the tub
+  sketch plan on xy { outline = rect(tub.board_l, 10.5 mm) }
+  board = extrude(plan, 1.6 mm)
+  sketch chip_plan on board.bottom { chip = rect(4.9 mm, 2.5 mm) }
+  chip = extrude(chip_plan, 1.56 mm)
+  color chip "#1d1f22"
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
