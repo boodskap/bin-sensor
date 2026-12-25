@@ -35,20 +35,24 @@ part "Tub" {
   sketch finger_plan on xy(height) { room = rect(12 mm, 39.2 mm, center: [47.4 mm, 19.6 mm], corner: 2 mm) }
   finger_room = cut(finger_plan, depth: height - floor_t)
 
+  // Thicker wall where the pack's latch holds on
+  sketch end_pad_plan on finger_room.floor { pad = rect(1.8 mm, 16.4 mm, center: [41.9 mm, 15.5 mm]) }
+  end_pad = extrude(end_pad_plan, 14.1 mm)
+
   // Two slots that the pack's tabs go into, and a bevel that lets it tip
   sketch slots_plan on yz(-39 mm) {
-    a = rect(9 mm, 3.2 mm, center: [10 mm, 10.4 mm])
-    b = rect(9 mm, 3.2 mm, center: [29 mm, 10.4 mm])
+    a = rect(9 mm, 3.2 mm, center: [10 mm, 10.4 mm], corner: 0.8 mm)
+    b = rect(9 mm, 3.2 mm, center: [29 mm, 10.4 mm], corner: 0.8 mm)
   }
   hinge_slots = cut(slots_plan, depth: 5 mm)
   sketch bevel_plan on xz { bevel = polygon([[-39 mm, 12.6 mm], [-39.4 mm, 12.6 mm], [-40.9 mm, 14.3 mm], [-39 mm, 14.3 mm]]) }
   tip_bevel = cut(bevel_plan, depth: 39.2 mm)
   // Notch for the finger, and a slot that the pack's catch clicks into
-  sketch latch_plan on yz(42 mm) {
+  sketch latch_plan on yz(44 mm) {
     thumb = rect(16 mm, 20 mm, center: [15.5 mm, 26 mm])
     catch = rect(13.5 mm, 3.8 mm, center: [15 mm, 10.9 mm], corner: 1.2 mm)
   }
-  latch_openings = cut(latch_plan, depth: 3 mm)
+  latch_openings = cut(latch_plan, depth: 5 mm)
   sketch lead_in_plan on xz(-7.5 mm) { bevel = polygon([[39 mm, 14.8 mm], [39.4 mm, 14.8 mm], [40.7 mm, 16.1 mm], [39 mm, 16.1 mm]]) }
   lead_in = cut(lead_in_plan, depth: 16 mm)
 

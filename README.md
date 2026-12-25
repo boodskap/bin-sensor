@@ -66,7 +66,7 @@ We simulated the PETG parts at 45 °C, for a print with 5 walls and 100 % infill
 | Load | Part | Margin, typical print | Our target |
 |---|---|---|---|
 | Slam, 200 N | Lid mount with its hooks | 6.5 times | 3 |
-| Slam, 200 N | Tub with its shoulders | 3.1 times | 3 |
+| Slam, 200 N | Tub with its shoulders | 3.3 times | 3 |
 | Pull of 30 N along the slide | Catch on the lid mount | 2.3 times | 2 |
 
 The simulation led to these changes: the bolts moved from the plate's corners into the hooks, the tub's long walls and shoulders got thicker, its floor got six bars, and the catch got a slope at its root. A poorly printed catch could still break under that pull, which is one more reason for the safety cord. Repeated slams, cold, and drops on the floor were not simulated.
