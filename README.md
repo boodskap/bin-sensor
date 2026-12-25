@@ -301,6 +301,12 @@ Wipe the window and the floor of the tub with a soft damp cloth and a drop of di
 - The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 - The sensor's maker rates its invisible laser as Class 1, which is safe for the eyes in normal use. Don't remove the chip's cover.
 
+## Packaging
+
+![The open box from above, with the bin sensor and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 235 x 170 x 90 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 It is meant as a starting point that a company can take further.
@@ -319,6 +325,7 @@ It is meant as a starting point that a company can take further.
 | [`hardware`](hardware) | STL, 3MF and STEP files, the circuit board in `pcb`, and in `source` the 3D model, its simulated tests and the settings of the pictures |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
