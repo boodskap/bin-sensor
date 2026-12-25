@@ -39,7 +39,7 @@ flowchart LR
 
 ![Exploded view of the bin level sensor with every part named](docs/images/exploded.png)
 
-The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the bin is drawn much shallower than a real one. Bolts, screws, wires, the antenna, the foam seal, the safety cord and the magnetic contacts are not shown.
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the bin is drawn much shallower than a real one. Bolts, screws, wires, the antenna, the foam seal, the safety cord and the magnetic contacts are not shown. They show the hand-wired version. The [circuit board](#circuit-board) takes the place of the loose radio.
 
 ## Which bins it fits
 
@@ -61,19 +61,19 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ### Simulated strength
 
-We simulated the PETG parts at 45 °C, for a print with 5 walls and 100 % infill. A slam is taken as 120 times the unit's weight, which is 200 N. **These are estimates from a computer. They are not a physical test.**
+We simulated the PETG parts at 45 °C, for a print with 5 walls and 100 % infill. A slam is taken as 120 times the unit's weight, which is about 210 N with the circuit board. **These are estimates from a computer. They are not a physical test.**
 
 | Load | Part | Margin, typical print | Our target |
 |---|---|---|---|
-| Slam, 200 N | Lid mount with its hooks | 6.5 times | 3 |
-| Slam, 200 N | Tub with its shoulders | 3.3 times | 3 |
+| Slam, 210 N | Lid mount with its hooks | 6.2 times | 3 |
+| Slam, 210 N | Tub with its shoulders | 3.4 times | 3 |
 | Pull of 30 N along the slide | Catch on the lid mount | 2.3 times | 2 |
 
-The simulation led to these changes: the bolts moved from the plate's corners into the hooks, the tub's long walls and shoulders got thicker, its floor got six bars, and the catch got a slope at its root. A poorly printed catch could still break under that pull, which is one more reason for the safety cord. Repeated slams, cold, and drops on the floor were not simulated.
+The simulation led to these changes: the bolts moved from the plate's corners into the hooks, the tub's long walls and shoulders got thicker, its floor got six bars and a rib, and the catch got a slope at its root. A poorly printed catch could still break under that pull, which is one more reason for the safety cord. Repeated slams, cold, and drops on the floor were not simulated.
 
 ## Parts and cost
 
-About **₹3,150** before delivery. Prices were on Indian shops' pages or in search results in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹3,160** before delivery. Prices were on Indian shops' pages or in search results in December 2026, and those marked "est." are our estimates. The circuit board and its small parts are not in this sum, because they depend on the maker and the number you order. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -87,7 +87,8 @@ About **₹3,150** before delivery. Prices were on Indian shops' pages or in sea
 | Clear acrylic, 1 mm thick, for a window of 28 × 14 mm | 50 (est.) |
 | Four M4 × 25 mm pan head bolts, stainless, with 8 washers of 9 mm and 4 locking nuts | 60 (est.) |
 | M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
-| About 205 g of PETG filament | 235 (est.) |
+| For the circuit board: four M2 × 5 mm screws, **no longer** | 10 (est.) |
+| About 206 g of PETG filament | 235 (est.) |
 | Closed-cell foam tape 2 mm thick, 2 mm nylon cord, wire, heat-shrink tube, epoxy | 160 (est.) |
 
 Why not an ultrasonic sensor? The sealed kinds see a wide cone, so in a small bin they would measure the wall or the bag's edge. They also cost two to three times as much.
@@ -95,7 +96,9 @@ Why not an ultrasonic sensor? The sealed kinds see a wide cone, so in a small bi
 ## Printing
 
 > [!TIP]
-> Measure the parts before you print, because their sellers do not state every size. The contacts, the distance sensor's board and the tilt switch are `contact_l`, `contact_w`, `board_l` and `tilt_d` in [`tub.part.txt`](hardware/source/tub.part.txt), and the charger board is `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt). The pack is made for a cell of 50 × 34 × 10 mm. Do not press in a larger one.
+> Print one battery pack first and try its latch.
+>
+> Measure the parts before you print the rest, because their sellers do not state every size. The contacts, the distance sensor's board and the tilt switch are `contact_l`, `contact_w`, `board_l` and `tilt_d` in [`tub.part.txt`](hardware/source/tub.part.txt), and the charger board is `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt). The pack is made for a cell of 50 × 34 × 10 mm. Do not press in a larger one.
 
 Use PETG with 0.2 mm layers, or ASA, which we did not simulate. Do not use PLA. Nothing needs supports, and the files already lie the right way up.
 
@@ -130,6 +133,50 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 
 Leave the distance sensor's other pins free. The radio board uses D1 to D5 and D8 to D10. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The distance sensor stays on its own board, over the window. The pictures of the radio boards are simplified, and the tilt switch at J3 is not drawn.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+It measures 52 × 30.8 mm. Two things differ from the hand wiring:
+
+- **D0 needs no cutting.** The board does not join D0 to the radio board, so the 10 kΩ resistor there can't drain the battery. Never plug the radio board straight onto the XIAO when you use this board.
+- **A transistor (Q1) keeps a battery that is connected the wrong way round away from the XIAO.** It adds almost no current. Check the polarity with a meter all the same.
+
+| Plug or holes | What goes there |
+|---|---|
+| J1 BATTERY, JST PH, 2 pins | The spring contacts in the tub, + and − as marked |
+| J2 DISTANCE, JST XH, 4 pins | Distance sensor: 3V to VIN, G to GND, CL to SCL, DA to SDA |
+| J3 TILT, two holes | The tilt switch itself, upright with its legs down. Either way round |
+
+| File in [`hardware/pcb`](hardware/pcb) | For |
+|---|---|
+| `bin_sensor.kicad_pro`, `.kicad_sch`, `.kicad_pcb`, `lib` | Editing in KiCad 9 |
+| [`fabrication/bin_sensor_gerbers.zip`](hardware/pcb/fabrication/bin_sensor_gerbers.zip) | The board maker |
+| `fabrication/bin_sensor_parts_list.csv`, `bin_sensor_placement.csv` | Having the small parts fitted. Shop part numbers are left empty, because we could not check them |
+| [`fabrication/bin_sensor_schematic.pdf`](hardware/pcb/fabrication/bin_sensor_schematic.pdf), `bin_sensor_assembly_drawing.pdf` | Reviewing and building |
+| `bin_sensor.step` | The board in 3D |
+
+**To order**, send the gerbers with these choices: 2 layers, 1.6 mm thick, lead-free finish. If the maker also fits the small parts, check each part's direction in their preview. The two sockets, the XIAO, the radio board and the tilt switch are soldered by hand.
+
+**Measure a radio kit before you order.** The height of the radio board's sockets (8.5 mm), the thickness of both boards (1.2 mm) and the length of the pins are our estimates.
+
+### Building the board
+
+1. Solder the small parts, then the capacitor C3 with its plus at the +, then the sockets. Push the tilt switch down to the board so that it stands straight, and solder it.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through the two inner holes, plus to +. Check that the wires touch nothing else, solder the 14 pins and then the two wires, and cut them short.
+3. Solder two rows of 7 pins for the radio board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Before the battery comes near, check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Give it power from USB first, without the battery, and load the program. Then check the battery's polarity with a meter, take the USB cable off, and plug the battery in.
+
+In the tub, the board lies on the four low posts beside the distance sensor, with the plugs toward the sensor. Cut all solder pins underneath to 2 mm or less. Longer screws than M2 × 5 would come through the floor. The tub's tilt switch socket stays empty.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -150,8 +197,8 @@ First load the firmware and try everything on the table.
 1. **Window.** Cut the acrylic to 28 × 14 mm, round its corners and glue it into the seat in the tub's floor with a thin, unbroken line of clear epoxy. Keep the glue out of the middle. Superglue leaves a white haze. When it is hard, put some water on the window and check that none gets in.
 2. **Contacts.** Glue the spring half into the tub's tower, with its wires led out through the opening.
 3. **Distance sensor.** Solder wires straight to the board, without its header pins. Peel the film off the chip if there is one. Lay the board on its two pads **with the chip facing the window**, and fix its ends with a little glue. The chip must be as close to the window as the pads allow, or its own light will dazzle it.
-4. **Tilt switch.** Push it into its socket with the legs down. They come out through the slit.
-5. **Radio.** Check once more that D0 was cut and measured as described under Wiring. Stick the XIAO to the floor beside the sensor, and lead the antenna along the outer wall. Insulate every joint, tie the wires down so that a slam can't shake them loose, and screw on the inner lid with the countersunk screws.
+4. **Tilt switch.** With the circuit board it is already on the board. Otherwise push it into its socket with the legs down. They come out through the slit.
+5. **Radio.** With the [circuit board](#circuit-board), screw it onto its four posts and plug in the distance sensor and the battery contacts, instead of this step's hand wiring. Without it, check once more that D0 was cut and measured as described under Wiring. Stick the XIAO to the floor beside the sensor, and lead the antenna along the outer wall. Insulate every joint, tie the wires down so that a slam can't shake them loose, and screw on the inner lid with the countersunk screws.
 6. **Pack.** Wire the cell red to B+, black to B−, and OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself. No screw or wire end may touch the cell.
 7. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 8. **Seal.** Stick foam tape along the middle of the tub's rim, in one piece with a tight joint. Stick a soft piece, about 3 mm thick, above the pack on the lid mount, so that the pack can't rattle.
@@ -227,7 +274,7 @@ You need a LoRaWAN gateway in range and a network server, such as The Things Sta
 | About 20 reports | 0.2 |
 | **Together** | **about 2.8 to 5** |
 
-**This needs the cut D0 pin** from the wiring steps. Without the cut, the tilt switch draws about 0.3 mA whenever the lid is shut, some 7 mAh a day more, and the battery lasts only about 4 to 5 months.
+**When you wire by hand, this needs the cut D0 pin** from the wiring steps. Without the cut, the tilt switch draws about 0.3 mA whenever the lid is shut, some 7 mAh a day more, and the battery lasts only about 4 to 5 months.
 
 Sums like these tend to be hopeful. Measure your own board. The receiver says when the battery is low.
 
@@ -259,7 +306,7 @@ Wipe the window and the floor of the tub with a soft damp cloth and a drop of di
 It is meant as a starting point that a company can take further.
 
 - **Test first:** real slams by the thousand, warm and cold; drops; how well the seal keeps wet waste, cleaning water and insects out; how well it measures with different waste, bags and bin shapes; how fast the window gets dirty; the error that the window causes; the magnetic contacts during a slam; the radio's range with the bin full of wet waste; the real current.
-- **Improve:** measure the window's own reflection once and subtract it, which the sensor's maker describes. An infrared window with an easy-clean coating and a divider between the sensor's two eyes. A sealed, washable unit that charges through closed contacts or without any. One circuit board. An accelerometer in place of the ball switch, which would also suit swing lids. A guess of the day when the bin will be full. For street and factory bins: a lithium thionyl chloride cell, a stronger case, a temperature warning for fire, and routes for the collectors.
+- **Improve:** measure the window's own reflection once and subtract it, which the sensor's maker describes. An infrared window with an easy-clean coating and a divider between the sensor's two eyes. A sealed, washable unit that charges through closed contacts or without any. One circuit board that holds everything, with its own certified radio module, in place of the bought boards. An accelerometer in place of the ball switch, which would also suit swing lids. A guess of the day when the bin will be full. For street and factory bins: a lithium thionyl chloride cell, a stronger case, a temperature warning for fire, and routes for the collectors.
 - **Case:** injection-moulded, flame-retardant and easy to wash, tested to IP65 or better (IEC 60529) and for impact (IEC 62262).
 - **Look into, for India:** WPC equipment type approval for the radio, BIS registration for the cell (IS 16046 Part 2), laser safety (IEC 60825-1), and the rules for battery and electronic waste. Elsewhere, for example CE with the Radio Equipment Directive, or FCC. Rules change, so ask a test laboratory for the current list.
 
@@ -269,7 +316,7 @@ It is meant as a starting point that a company can take further.
 |---|---|
 | [`firmware/bin_sensor`](firmware/bin_sensor) | The program. `bin_sensor.ino`, `bin_watch.h`, `distance_sensor.h` and `tilt_switch.h` are about the bin. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and in `source` the 3D model, its simulated tests and the settings of the pictures |
+| [`hardware`](hardware) | STL, 3MF and STEP files, the circuit board in `pcb`, and in `source` the 3D model, its simulated tests and the settings of the pictures |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

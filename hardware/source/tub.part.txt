@@ -9,13 +9,13 @@ part "Tub" {
   param contact_l = 15.4 mm in 6..22 mm "Contact block length"
   param contact_w = 4.6 mm in 3..8 mm "Contact block width"
   // rough: usual size of a small VL53L1X board, from a seller's page. Measure yours.
-  param board_l = 25 mm in 15..30 mm "Distance sensor board length"
+  param board_l = 25 mm in 15..27 mm "Distance sensor board length"
   param tilt_d = 5.6 mm in 4..7 mm "Hole for the tilt switch"
   param height = 25 mm in 25..32 mm "Height"
   let wall = 2.4 mm
   let floor_t = 2 mm
   // Where the distance sensor looks down
-  let eye = [0, 57 mm]
+  let eye = [-21 mm, 57 mm]
 
   // Its floor faces the waste, so it is plain: no slots, no screws, one window.
   sketch plan on xy { outline = rect(103.8 mm, 82 mm, center: [3.9 mm, 36.6 mm], corner: 6 mm) }
@@ -61,6 +61,9 @@ part "Tub" {
     bars = repeat(rect(4 mm, 39.6 mm), at: row(from: [-14 mm, 19.6 mm], to: [31 mm, 19.6 mm], count: 6))
   }
   bars = extrude(bars_plan, 6 mm)
+  // why: without it the first bar carries the floor's widest gap, and a simulated slam started to split the wall there
+  sketch rib_plan on pack_bay.floor { rib = rect(4 mm, 39.6 mm, center: [-22 mm, 19.6 mm]) }
+  rib = extrude(rib_plan, 5.6 mm)
   // Thicker wall beside the finger notch
   // why: a simulated slam started to split the thin wall at the catch's slot
   sketch cheeks_plan on finger_room.floor {
@@ -90,26 +93,32 @@ part "Tub" {
 
   // The distance sensor's board lies face down on two pads, over an opening
   sketch pads_plan on electronics_bay.floor {
-    pads = repeat(rect(3 mm, 11 mm), at: [[board_l / -2 + 0.5 mm, 57 mm], [board_l / 2 - 0.5 mm, 57 mm]])
+    pads = repeat(rect(3 mm, 11 mm), at: [[board_l / -2 - 20.5 mm, 57 mm], [board_l / 2 - 21.5 mm, 57 mm]])
   }
   pads = extrude(pads_plan, 1 mm)
   sketch stops_plan on electronics_bay.floor {
-    stops = repeat(rect(1.6 mm, 11 mm), at: [[board_l / -2 - 1.1 mm, 57 mm], [board_l / 2 + 1.1 mm, 57 mm]])
+    stops = repeat(rect(1.6 mm, 11 mm), at: [[board_l / -2 - 22.1 mm, 57 mm], [board_l / 2 - 19.9 mm, 57 mm]])
   }
   stops = extrude(stops_plan, 4 mm)
-  sketch eye_plan on body.bottom { opening = rect(board_l - 4 mm, 8.6 mm, center: [0, -57 mm]) }
+  sketch eye_plan on body.bottom { opening = rect(board_l - 4 mm, 8.6 mm, center: [-21 mm, -57 mm]) }
   eye_opening = cut(eye_plan, depth: 4 mm)
   // Seat for the clear window, level with the floor so that it wipes clean
-  sketch window_plan on body.bottom { seat = rect(28.4 mm, 14.4 mm, center: [0, -57 mm], corner: 2 mm) }
+  sketch window_plan on body.bottom { seat = rect(28.4 mm, 14.4 mm, center: [-21 mm, -57 mm], corner: 2 mm) }
   window_seat = cut(window_plan, depth: 1.2 mm)
 
   // Socket that holds the tilt switch upright, with a slit for its two legs
-  sketch tilt_plan on electronics_bay.floor { block = rect(10 mm, 10 mm, center: [-29 mm, 57 mm], corner: 1 mm) }
+  sketch tilt_plan on electronics_bay.floor { block = rect(10.4 mm, 10 mm, center: [-40.8 mm, 57 mm]) }
   tilt_block = extrude(tilt_plan, 13 mm)
-  sketch tilt_hole_plan on tilt_block.top { hole = circle(d: tilt_d, center: [-29 mm, 57 mm]) }
+  sketch tilt_hole_plan on tilt_block.top { hole = circle(d: tilt_d, center: [-40.8 mm, 57 mm]) }
   tilt_hole = cut(tilt_hole_plan, depth: 8 mm)
-  sketch slit_plan on tilt_block.top { slit = rect(8 mm, 3.4 mm, center: [-25 mm, 57 mm]) }
+  sketch slit_plan on tilt_block.top { slit = rect(3.4 mm, 8 mm, center: [-40.8 mm, 53 mm]) }
   slit = cut(slit_plan, depth: 13 mm)
+
+  // Posts for the circuit board, clear of the hand-wired radio's place
+  let board_at = [[-3 mm, 44 mm], [43.4 mm, 44 mm], [-3 mm, 70.5 mm], [43.4 mm, 70.5 mm]]
+  sketch board_posts_plan on electronics_bay.floor { posts = repeat(circle(d: 5 mm), at: board_at) }
+  board_posts = extrude(board_posts_plan, 2.5 mm)
+  board_pilots = hole(board_posts.top, at: board_at, d: 1.6 mm, depth: 3.5 mm)
 
   // Four shoulders that hang in the mount's hooks. The slope prints without supports,
   // and its steeper foot leads the load into the wall below the hooks' tips.
@@ -134,9 +143,9 @@ part "Tub" {
   ear_hole = hole(ear.top.near([60 mm, 36.6 mm, 19 mm]), at: [59.4 mm, 36.6 mm], d: 3.4 mm)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame sensor_seat = place(origin: [0, 57 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame window_at = place(origin: [0, 57 mm, 0.1 mm], z: [0, 0, 1], x: [1, 0, 0])
-  frame tilt_at = place(origin: [-29 mm, 57 mm, 7.2 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame sensor_seat = place(origin: [-21 mm, 57 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame window_at = place(origin: [-21 mm, 57 mm, 0.1 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tilt_at = place(origin: [-40.8 mm, 57 mm, 7.2 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame rail = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
   frame hinge = place(origin: [-39 mm, 0, 8 mm], z: [0, 1, 0], x: [1, 0, 0])
   frame radio_seat = place(origin: [30 mm, 57 mm, 2.2 mm], z: [0, 0, 1])
