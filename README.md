@@ -81,7 +81,7 @@ About **₹3,160** before delivery. Prices were on Indian shops' pages or in sea
 | VL53L1X laser distance sensor board, about 25 × 10.5 mm ([Quartz Components](https://quartzcomponents.com/products/nano-a000005), ₹480 and GST, or [Probots](https://probots.co.in/vl53l1x-tof-laser-ranging-sensor-module.html), ₹799) | 566 |
 | SW-520D ball tilt switch ([Sunrom](https://sunrom.com/p/sw520d-sw-520d-tilt-sensor)) | 9 |
 | LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
-| TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
+| TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)). Or our own [board with a temperature sensor](https://github.com/boodskap/lora-receiver/tree/main/hardware/battery-pack-pcb), which stops charging when the cell is too hot or cold. Nobody has made or tested that one yet | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | Capacitor 470 µF, 6.3 V or more, at most 8 mm thick, and a 1 kΩ resistor | 15 (est.) |
 | Clear acrylic, 1 mm thick, for a window of 28 × 14 mm | 50 (est.) |
