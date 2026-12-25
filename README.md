@@ -122,6 +122,12 @@ Also as a [PDF to print](docs/wiring_diagram.pdf).
 | Distance sensor SCL, SDA | D6, D7 |
 | Tilt switch | Between D0 and GND, with 1 kΩ in one of its wires |
 
+> [!IMPORTANT]
+> **Cut one pin before you plug the two boards together.** The radio board has its own 10 kΩ resistor from D0 to 3V3. With D0 connected to it, the tilt switch would drain the battery all day.
+> 1. On the XIAO, cut the D0 pin flush with its black plastic strip, so that it can't enter the radio board. D0 is the first pin on the left with the USB socket at the top. If the strip isn't soldered yet, pull that one pin out of it instead.
+> 2. Solder the tilt switch's wire to D0 on the XIAO itself.
+> 3. Plug the boards together and measure between D0 and 3V3, with no battery and no USB, before you connect the switch. The meter must **not** show about 10 kΩ.
+
 Leave the distance sensor's other pins free. The radio board uses D1 to D5 and D8 to D10. The BAT pads are under the XIAO: solder that lead before the radio board covers them.
 
 ## Loading the firmware
@@ -145,7 +151,7 @@ First load the firmware and try everything on the table.
 2. **Contacts.** Glue the spring half into the tub's tower, with its wires led out through the opening.
 3. **Distance sensor.** Solder wires straight to the board, without its header pins. Peel the film off the chip if there is one. Lay the board on its two pads **with the chip facing the window**, and fix its ends with a little glue. The chip must be as close to the window as the pads allow, or its own light will dazzle it.
 4. **Tilt switch.** Push it into its socket with the legs down. They come out through the slit.
-5. **Radio.** Stick the XIAO to the floor beside the sensor, and lead the antenna along the outer wall. Insulate every joint, tie the wires down so that a slam can't shake them loose, and screw on the inner lid with the countersunk screws.
+5. **Radio.** Check once more that D0 was cut and measured as described under Wiring. Stick the XIAO to the floor beside the sensor, and lead the antenna along the outer wall. Insulate every joint, tie the wires down so that a slam can't shake them loose, and screw on the inner lid with the countersunk screws.
 6. **Pack.** Wire the cell red to B+, black to B−, and OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself. No screw or wire end may touch the cell.
 7. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 8. **Seal.** Stick foam tape along the middle of the tub's rim, in one piece with a tight joint. Stick a soft piece, about 3 mm thick, above the pack on the lid mount, so that the pack can't rattle.
@@ -220,6 +226,8 @@ You need a LoRaWAN gateway in range and a network server, such as The Things Sta
 | Looks at the waste, half a second each | 0.2 |
 | About 20 reports | 0.2 |
 | **Together** | **about 2.8 to 5** |
+
+**This needs the cut D0 pin** from the wiring steps. Without the cut, the tilt switch draws about 0.3 mA whenever the lid is shut, some 7 mAh a day more, and the battery lasts only about 4 to 5 months.
 
 Sums like these tend to be hopeful. Measure your own board. The receiver says when the battery is low.
 
