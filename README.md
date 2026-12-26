@@ -66,7 +66,7 @@ We simulated the PETG parts at 45 °C, for a print with 5 walls and 100 % infill
 | Load | Part | Margin, typical print | Our target |
 |---|---|---|---|
 | Slam, 210 N | Lid mount with its hooks | 6.2 times | 3 |
-| Slam, 210 N | Tub with its shoulders | 3.4 times | 3 |
+| Slam, 210 N | Tub with its shoulders | 3.3 times | 3 |
 | Pull of 30 N along the slide | Catch on the lid mount | 2.3 times | 2 |
 
 The simulation led to these changes: the bolts moved from the plate's corners into the hooks, the tub's long walls and shoulders got thicker, its floor got six bars and a rib, and the catch got a slope at its root. A poorly printed catch could still break under that pull, which is one more reason for the safety cord. Repeated slams, cold, and drops on the floor were not simulated.
@@ -80,7 +80,7 @@ About **₹3,160** before delivery. Prices were on Indian shops' pages or in sea
 | Seeed XIAO nRF52840 with Wio-SX1262 radio and antenna, sold as a kit ([Robocraze](https://robocraze.com/products/seeed-studio-xiao-nrf52840-module-wio-sx1262-kit-for-meshtastic)) | 1,519 |
 | VL53L1X laser distance sensor board, about 25 × 10.5 mm ([Quartz Components](https://quartzcomponents.com/products/nano-a000005), ₹480 and GST, or [Probots](https://probots.co.in/vl53l1x-tof-laser-ranging-sensor-module.html), ₹799) | 566 |
 | SW-520D ball tilt switch ([Sunrom](https://sunrom.com/p/sw520d-sw-520d-tilt-sensor)) | 9 |
-| LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
+| LiPo cell 103450, 3.7 V 1800 mAh, with protection board, at most 50.5 mm long over everything ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)). Or our own [board with a temperature sensor](https://github.com/boodskap/lora-receiver/tree/main/hardware/battery-pack-pcb), which stops charging when the cell is too hot or cold. Nobody has made or tested that one yet | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | Capacitor 470 µF, 6.3 V or more, at most 8 mm thick, and a 1 kΩ resistor | 15 (est.) |
@@ -90,6 +90,8 @@ About **₹3,160** before delivery. Prices were on Indian shops' pages or in sea
 | For the circuit board: four M2 × 5 mm screws, **no longer** | 10 (est.) |
 | About 206 g of PETG filament | 235 (est.) |
 | Closed-cell foam tape 2 mm thick, 2 mm nylon cord, wire, heat-shrink tube, epoxy | 160 (est.) |
+
+> **The battery cell's length:** ask the shop for it or measure it before you buy several: many are 51 to 54 mm and do not fit. Never press, bend or fold a cell to make it fit. If yours is longer, take type 103048 (48 x 30 x 10 mm, about 1500 mAh) or 103040 (40 x 30 x 10 mm, 1200 mAh), also with a protection board. The battery then lasts about a sixth or a third less.
 
 Why not an ultrasonic sensor? The sealed kinds see a wide cone, so in a small bin they would measure the wall or the bag's edge. They also cost two to three times as much.
 
@@ -110,6 +112,8 @@ Use PETG with 0.2 mm layers, or ASA, which we did not simulate. Do not use PLA. 
 | `pack_cover.stl` | 1, and 1 more for a spare pack | 4 walls, 60 % |
 
 [`bin_sensor_plate_1.3mf`](hardware/bin_sensor_plate_1.3mf) and [`bin_sensor_plate_2.3mf`](hardware/bin_sensor_plate_2.3mf) hold them all, with these settings. [`bin_sensor.step`](hardware/bin_sensor.step) is for changing them in a CAD program.
+
+> **Downloaded the tub before 27 December 2026?** In the older one, two screw heads of the battery pack's cover have only 0.1 mm of room beside a bar. If the pack does not click in, file 1 mm off that bar at the two places, or print `tub.stl` again.
 
 ## Wiring
 

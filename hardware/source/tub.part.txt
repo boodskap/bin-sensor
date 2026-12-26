@@ -61,6 +61,9 @@ part "Tub" {
     bars = repeat(rect(4 mm, 39.6 mm), at: row(from: [-14 mm, 19.6 mm], to: [31 mm, 19.6 mm], count: 6))
   }
   bars = extrude(bars_plan, 6 mm)
+  // Room for the heads of two of the pack cover's screws, which would otherwise be only 0.1 mm from the last bar
+  sketch heads_plan on xy(8 mm) { heads = repeat(circle(d: 6 mm), at: [[35.6 mm, 4.6 mm], [35.6 mm, 34.6 mm]]) }
+  head_room = cut(heads_plan, depth: 2.6 mm)
   // why: without it the first bar carries the floor's widest gap, and a simulated slam started to split the wall there
   sketch rib_plan on pack_bay.floor { rib = rect(4 mm, 39.6 mm, center: [-22 mm, 19.6 mm]) }
   rib = extrude(rib_plan, 5.6 mm)
