@@ -8,6 +8,10 @@ A small battery box that hangs under the lid of a plastic bin, looks down at the
 
 It hangs 31 mm deep under the lid. On the lid it takes 114 × 118 mm, and 20 mm more in front for sliding it off.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!WARNING]
 > This is a proof of concept. Nothing has been printed, wired or tried in a real bin yet. The program compiles for the board, its logic is tested on a computer, and the strength of the printed parts is only simulated.
 > - **There is a lithium battery above your waste.** Never use it in a bin that may get hot ash, cigarette ends, coals or solvents.
@@ -139,9 +143,7 @@ Leave the distance sensor's other pins free. The radio board uses D1 to D5 and D
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#bin-level-sensor).
 
 The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change. The distance sensor stays on its own board, over the window. The pictures of the radio boards are simplified, and the tilt switch at J3 is not drawn.
 
