@@ -13,10 +13,11 @@ It hangs 31 mm deep under the lid. On the lid it takes 114 × 118 mm, and 20 mm 
 ![The board with the radio boards on it](docs/images/pcb_assembled.png)
 
 > [!WARNING]
-> This is a proof of concept. Nothing has been printed, wired or tried in a real bin yet. The program compiles for the board, its logic is tested on a computer, and the strength of the printed parts is only simulated.
 > - **There is a lithium battery above your waste.** Never use it in a bin that may get hot ash, cigarette ends, coals or solvents.
 > - Charge the battery pack outside the bin, never in it.
-> - Have someone qualified check the design and the wiring before you use it.
+
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes.
 
 ## What it does
 
